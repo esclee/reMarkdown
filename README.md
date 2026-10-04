@@ -8,6 +8,10 @@ reMarkdown has been tested on the reMarkable Paper Pro using the Type Folio. In 
 
 **Note**: This version of reMarkdown relies on a new feature of AppLoad that is not available in AppLoad release versions <= 0.5.0. You can either build AppLoad from source or wait until a new release is available.
 
+The recommended way of installing reMarkdown is through [Vellum](https://github.com/vellum-dev/vellum) or [reManager](https://remanager.io/).
+
+### Manual installation
+
 AppLoad must be installed on your reMarkable tablet, and your build environment should have qt6 and go.
 
 - Clone this repo and enter the folder.
@@ -81,8 +85,7 @@ The qml code for the UI is very, very similar to that of the reMarkable keyWrite
 ## Known issues
 
 This is a personal side project/proof-of-concept, not a polished product. Naturally, it domes with some limitations.
-- Square brackets: xochitl has some quirks when it comes to keyboard inputs, which makes it hard to type some characters using a keyboard. Unfortunately for Markdown enthusiasts, square brackets fall in this category if using the en-US layout. To get around that, typing `((` without letting go of the shift key will type `[`, and  typing `))` without letting go of the shift key will type `]`.
+- Square brackets: xochitl has some quirks when it comes to keyboard inputs, which makes it hard to type some characters using a keyboard. Unfortunately for Markdown enthusiasts, square brackets fall in this category if using the en-US layout. If you are using an external USB/BT keyboard with your aarch64 reMarkable, you can get around this by using [external-keyboard-qpa](https://github.com/rmitchellscott/epaper-qpa).
 	- More information about xochitl's keymapping can be found in their [epaper-qpa](https://github.com/remarkable/epaper-qpa) repo.
-	- If you built a custom qpa for yourself that doesn't reassign square brackets to something else you wouldn't need this workaround, but I implemented this workaround with an eye towards making the tablet a usable markdown editor with the Type Folio and not too much messing around.
 - When the app doesn't know what to do with a keypress (e.g., because you tried to move the cursor beyond the end of the text using the arrow keys), keypress bubbles up, all the way to xochitl. Most of this should be caught but I might have missed things here and there. Tapping on the text makes reMarkdown regain focus.
 - Closing reMarkdown sometimes (rarely, in my experience, but it does happen) crashes the tablet.

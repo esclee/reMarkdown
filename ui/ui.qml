@@ -625,43 +625,6 @@ Rectangle {
                 if (event.key == Qt.Key_Escape || event.key == Qt.Key_Meta || Qt.Key_Alt || event.key == Qt.Key_F1) {
                     return;
                 }
-                if (editState) {
-		            doc = editor.text;
-		            let cY = flick.contentY;
-                    if (event.text === "(") {
-                        leftP = !leftP;
-                        if (!leftP) {
-                            let cp = editor.cursorPosition;
-                            let frontString = doc.slice(0, cp);
-                            let backString = doc.slice(cp);
-                            if (frontString.slice(cp - 2) === "(("); {
-                                editor.text = frontString.slice(0, cp - 2) + "[" + backString;
-                                editor.cursorPosition = cp - 1;
-				                doc = editor.text;
-				                flick.contentY = cY;
-                            }
-                        }
-                    }
-                    else if (event.text === ")") {
-                        leftP = false;
-                        rightP = !rightP;
-                        if (!rightP) {
-                            let cp = editor.cursorPosition;
-                            let frontString = doc.slice(0, cp);
-                            let backString = doc.slice(cp);
-                            if (frontString.slice(cp - 2) === "))"); {
-                                editor.text = frontString.slice(0, cp - 2) + "]" + backString;
-                                editor.cursorPosition = cp - 1;
-				                doc = editor.text;
-				                flick.contentY = cY;
-                            }
-                        }
-                    }
-                    else {
-                        leftP = false;
-                        rightP = false;
-                    }
-                }
             }
 
             onCursorRectangleChanged: {
